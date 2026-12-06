@@ -174,6 +174,7 @@
  <script src="js/sprite-init.js"></script>
  <script src="js/utils.js"></script>
  <script src="js/featured-books.js"></script>
+ <script src="js/app-data.js"></script>
 <script>
 (function(){
 
@@ -231,7 +232,6 @@ function shown(){pimg.hidden=false;pph.hidden=true}
 pimg.addEventListener("load",shown);if(pimg.complete&&pimg.naturalWidth)shown();
 $("pfile").onchange=function(){var f=this.files[0];if(f&&/^image\//.test(f.type)){pimg.src=URL.createObjectURL(f);shown()}};
 var dbx=null,uid=null,votes=[],live=[],rate=0,otherOpen=false;
-var OPTS=["Great Expectations","The Count of Monte Cristo","Frankenstein","Anne of Green Gables","Moby-Dick","Other"];
 function fail(){dbx=null;paintPoll();paintRev();$("liveNote").textContent="Sharing isn’t available in this view, so this was saved on this device only."}
 function note(){$("liveNote").textContent=dbx?"Live: reviews and votes update for every reader.":"Sharing is off in this view, so votes and reviews are saved on this device only."}
 (async function(){try{
@@ -336,7 +336,6 @@ function renderNest2(){
   x.onclick=function(){store.set("shapereads.nest",nest().filter(function(z){return z.id!==e.id}));renderNest()};m.appendChild(x);li.appendChild(m);u.appendChild(li);
  });
 }
-var UNITS={pages:"pages",chapters:"chapters",sessions:"sessions",minutes:"minutes"};
 function today(){return new Date().toLocaleDateString("en-CA")}
 function dayIdx(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
 function goal(){return store.get("shapereads.goal",null)}
@@ -351,7 +350,6 @@ $("goalBtn").onclick=openGoal;
 $("gSave").onclick=function(){var u=$("gUnit").value,t=Math.max(1,Math.min(9999,parseInt($("gTarget").value,10)||1)),g=goal();store.set("shapereads.goal",{unit:u,target:t,done:g&&g.unit===u?g.done:0});paintGoal();$("goalDlg").close();toast("Goal saved")};
 $("gPlus").onclick=function(){var g=goal();if(!g){toast("Save a goal first");return}bump(g.unit,1);openGoal()};
 $("gReset").onclick=function(){var g=goal();if(!g)return;g.done=0;store.set("shapereads.goal",g);paintGoal();openGoal()};
-var CH={read:{t:"Turn a page",d:"Open any treehouse book and turn one page."},save:{t:"Save a passage",d:"Save one passage to The Nest from a treehouse book."},ask:{t:"Answer a question",d:"Answer one Socratic question from the Perch."},write:{t:"Write a reflection",d:"Write one reflection in your Nest diary."}},CHK=["read","save","ask","write"];
 function dayState(){var d=store.get("shapereads.daily",null);return d&&d.date===today()?d:null}
 function paintDay(){
  var d=dayState(),pip=$("dayPip"),t=$("dayTxt");
@@ -378,12 +376,6 @@ function paintQuote(){
 $("qdBtn").onclick=function(){var o=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",o)};
 $("pNext").addEventListener("click",function(){bump("pages");challenge("read")});
 paintGoal();paintDay();paintQuote();
-var STAGES=["Ages 12–13 · Building reader","Ages 14–15 · Confident reader","Ages 16–18 · Advanced reader"];
-var SU=[{k:"stage",t:"Where are you as a reader?",sub:"Pick the age bracket that sounds most like you.",o:STAGES},
-{k:"virtue",t:"Which virtue would you like to grow?",sub:"You can change this any time.",o:["Courage","Honesty","Compassion","Perseverance","Wisdom"]},
-{k:"style",t:"How do you like to be challenged?",sub:"This sets how demanding your first books will be.",o:["Gentle","Balanced","Stretching"]},
-{k:"time",t:"How much time can you give your reading habit?",sub:"Be honest. A small habit you keep beats a big one you drop.",o:["10 minutes a day","20 minutes a day","30+ minutes a day","A few sessions a week"]}];
-var LEN={"Treasure Island":2,"Les Misérables":3,"Adventures of Huckleberry Finn":2,"Pride and Prejudice":3,"A Christmas Carol":1,"Little Women":3,"Jane Eyre":3,"Robinson Crusoe":2,"Aesop’s Fables":1,"Meditations":2,"The Secret Garden":2,"The Fellowship of the Ring":3,"Anne of Green Gables":2};
 var TG={"10 minutes a day":5,"20 minutes a day":7,"30+ minutes a day":10,"A few sessions a week":3},sStep=0,sPick=null,top3=[];
 function quizDone(){return !!(ans&&STAGES.indexOf(ans.stage)>=0&&ans.virtue&&ans.style&&ans.time)}
 function tlev(t){return /^10|few/.test(t||"")?1:/^20/.test(t||"")?2:3}
@@ -424,10 +416,6 @@ function finishSetup(){
 }
 
 var fromView="home",aff=0,fLast=0,fdown=false,fdist=0,fx=0,fy=0,thinking=false,owl=$("owl"),synth=window.speechSynthesis||null,muted=store.get("shapereads.fledgeMute",false),voice=null,talkT=null,spoke=false;
-var SPK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>',SPK1=SPK+'<path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',SPK0=SPK+'<path d="M17 9l5 6M22 9l-5 6"/></svg>';
-var PET=["Hoo hoo! That feels lovely.","*happy chirp* Careful, you’ll ruffle my leaf!","If owls could purr, this is the sound.","You have a gentle touch. Readers usually do.","Hoot! My feathers are all fluffed now.","Thank you! Every good book deserves a friend.","Hoo-hoo-hoo! Again, again!"],PETHI=["I could sit here and be petted all day, but there are chapters to read!","You and I make a fine reading team.","*delighted trill* Best reader in the whole forest!"];
-var OPEN={Courage:"Courage isn’t feeling no fear; it’s acting alongside it.",Honesty:"The truth is rarely the easy part of a story.",Compassion:"Kindness usually starts with noticing.",Perseverance:"Every hero in these books has wanted to quit at least once.",Wisdom:"Good decisions often begin with a slower look."};
-var VRE={Courage:/scar|afraid|fear|brave|courage|nervous|risk/,Honesty:/\blie\b|lying|honest|truth|cheat|secret/,Compassion:/kind|help|friend|sad|lonel|compassion|hurt|bully/,Perseverance:/give up|quit|hard work|tired|stuck|persever|try again|fail/,Wisdom:/decide|choice|choose|wise|plan|confus/};
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 function fBook(){var t=store.get("shapereads.lastBook",null);return cur||FB.filter(function(x){return x.t===t})[0]||null}
 function reply(txt){
