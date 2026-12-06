@@ -173,6 +173,7 @@
  <script src="js/owl-sprite.js"></script>
  <script src="js/sprite-init.js"></script>
  <script src="js/utils.js"></script>
+ <script src="js/featured-books.js"></script>
 <script>
 (function(){
 
@@ -287,12 +288,6 @@ $("rSend").onclick=function(){
  $("rText").value="";
 };
 paintPoll();paintRev();note();
-var FB=[
-{t:"Little Women",a:"Louisa May Alcott",v:"Compassion",p:[31,36],k:"boston",loc:"Massachusetts, 1860s",g:"Welcome to the March sisters’ home! This story asks what we owe the people we love, and what it costs to grow up beside them.",pg:["“Christmas won’t be Christmas without any presents,” grumbled Jo, lying on the rug.","“It’s so dreadful to be poor!” sighed Meg, looking down at her old dress.","“We’ve got father and mother, and each other,” said Beth contentedly from her corner."],ref:"Chapter 1"},
-{t:"Treasure Island",a:"Robert Louis Stevenson",v:"Courage",p:[41,32],k:"sea",loc:"The Hispaniola, at sea",g:"Ahoy! Jim’s adventure is really a story about fear, loyalty and who we choose to trust when it counts.",pg:["I take up my pen in the year of grace 17—, and go back to the time when my father kept the Admiral Benbow inn.","Fifteen men on the dead man’s chest—Yo-ho-ho, and a bottle of rum!"],ref:"Chapter 1"},
-{t:"A Christmas Carol",a:"Charles Dickens",v:"Compassion",p:[61,27],k:"london",loc:"London, Christmas Eve",g:"Come in from the cold! Scrooge shows what happens to a heart that stops noticing other people.",pg:["Marley was dead: to begin with.","Mankind was my business."],ref:"Stave 1"},
-{t:"Pride and Prejudice",a:"Jane Austen",v:"Honesty",p:[67,50],k:"manor",loc:"Hertfordshire, England",g:"Welcome to Longbourn! Watch how first impressions fool even the cleverest people in this story.",pg:["It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","Vanity and pride are different things, though the words are often used synonymously."],ref:"Chapters 1 and 5"},
-{t:"Meditations",a:"Marcus Aurelius",v:"Wisdom",p:[81,27],k:"rome",loc:"Rome, at sunrise",g:"Welcome, thinker. These are an emperor’s private notes to himself on keeping a steady mind.",pg:["The impediment to action advances action. What stands in the way becomes the way.","Waste no more time arguing what a good man should be. Be one."],ref:"Book 5 and Book 10"}];
 var view="home",prevView="home",cur=null,pgi=0,nf="all",main=document.querySelector("main"),RM=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches};
 function show(v){if(v!=="room")greetStop();prevView=view;view=v;Array.prototype.forEach.call(main.children,function(c){c.hidden=c.classList.contains("view")?c.id!==v:v!=="home"});window.scrollTo(0,0)}
 function snow(n){var o="";for(var i=0;i<n;i++)o+='<circle cx="'+(i*53%400)+'" cy="0" r="'+(1.5+i%3*.6)+'" fill="#fff" opacity=".9" style="animation:fall '+(6+i%5)+'s linear infinite;animation-delay:-'+(i%7)+'s"/>';return o}
