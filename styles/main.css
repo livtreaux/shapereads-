@@ -647,4 +647,4 @@ textarea{resize:vertical;min-height:84px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#gate.turning,#tap.turning{animation:fadeOut .3s linear both!important}#gate.turning.back{animation-direction:reverse!important}#flap{display:none!important}#app{transform:none!important;transition:opacity .3s linear!important}}
 /* v29: Fledge WebGL animation (paste at the very END of styles/main.css) */
 .oglv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#owl.gl .obase{display:none}
+#owl.glv .obase{display:none}
