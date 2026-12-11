@@ -23,7 +23,7 @@
   var FS = [
     "precision highp float;",
     "varying vec2 v;uniform sampler2D T;",
-    "uniform float uBlink,uOpen,uHeadA,uHeadX,uHeadY,uWingA,uWingW,uWingP,uBreath,uHopY,uHappy;",
+    "uniform float uBlink,uOpen,uHeadA,uHeadX,uHeadY,uWingA,uWingW,uWingP,uWingL,uBreath,uHopY,uHappy;",
     "vec2 rot(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(c*d.x-s*d.y,s*d.x+c*d.y);}",
     "float eyeMask(vec2 q,vec2 c,vec2 r){return 1.-smoothstep(.92,1.04,length((q-c)/r));}",
     "void main(){",
@@ -34,7 +34,7 @@
     " vec2 wp=vec2(398.,410.);vec2 wd=p-wp;float wr=length(wd);",
     " vec2 we=(p-vec2(462.,368.))/vec2(74.,108.);",
     " float ww=(1.-smoothstep(.5,1.,length(we)))*smoothstep(25.,120.,wr);",
-    " float wa=uWingA+uWingW*sin(uWingP-wr*.006);",
+    " float wa=uWingA+uWingW*sin(uWingP-wr*uWingL);",
     " vec2 q=wp+rot(wd,-wa*ww);",
     " /* HEAD: tilts about the neck; weight fades into the chest so nothing slides */",
     " vec2 hp=vec2(268.,352.);",
@@ -90,7 +90,7 @@
   var loc = gl.getAttribLocation(prog, "a");
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ["uBlink", "uOpen", "uHeadA", "uHeadX", "uHeadY", "uWingA", "uWingW", "uWingP", "uBreath", "uHopY", "uHappy"]
+  ["uBlink", "uOpen", "uHeadA", "uHeadX", "uHeadY", "uWingA", "uWingW", "uWingP", "uWingL", "uBreath", "uHopY", "uHappy"]
     .forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
   var tex = gl.createTexture(), ready = false;
@@ -187,10 +187,18 @@
     var headX = talkX + followX;
     var headY = talkY + followY + st.thinkK * 2.2 * calm;
 
-    /* ---- wing: gentle hello wave, plus a barely-there idle sway ---- */
+    /* ---- wing: gentle hello wave, plus a barely-there idle sway ----
+       Idle is untouched. While talking the raised wing gets quieter with almost no tip ripple;
+       while petted (happy) it settles nearly still. Both ease in/out via st.speech / st.happy,
+       so there is no snap when the state changes. */
     var wEnv = wvOn ? ss(0, .16, wv) * (1 - ss(.78, 1, wv)) : 0;
-    var wingBase = calm * (-3.2 * D * wEnv + (-.5 * D) * Math.sin(t * 2 * Math.PI / 6.1));
-    var wingAmp = calm * (5.5 * D * wEnv + .8 * D * (.5 + .5 * Math.sin(t * 2 * Math.PI / 8.3)) + ruE * 3 * D);
+    var quiet = Math.max(st.speech, st.happy);                        /* 0 idle .. 1 talking/petted */
+    var waveMul = (1 - .72 * st.speech) * (1 - .88 * st.happy);        /* scales the wave swing */
+    var raiseMul = 1 - .45 * st.happy;                                 /* petted: wing eases down a touch */
+    var ruffleMul = 1 - .85 * st.happy;
+    var wingLag = lerp(.006, .0012, quiet);                            /* less phase lag = less tip bend */
+    var wingBase = calm * (-3.2 * D * wEnv * raiseMul + (-.5 * D) * Math.sin(t * 2 * Math.PI / 6.1));
+    var wingAmp = calm * (5.5 * D * wEnv * waveMul + .8 * D * (.5 + .5 * Math.sin(t * 2 * Math.PI / 8.3)) + ruE * 3 * D * ruffleMul);
     var wingPh = wvOn ? wv * 2.5 * 2 * Math.PI * .95 : t * 2 * Math.PI / 4.1;   /* ~1 swing/s, unhurried */
     if (!wvOn && ruE) wingPh = ru * 2 * Math.PI * 1.6;
 
@@ -208,6 +216,7 @@
       gl.uniform1f(U.uWingA, wingBase);
       gl.uniform1f(U.uWingW, wingAmp);
       gl.uniform1f(U.uWingP, wingPh);
+      gl.uniform1f(U.uWingL, wingLag);
       gl.uniform1f(U.uBreath, breath);
       gl.uniform1f(U.uHopY, -hopY);
       gl.uniform1f(U.uHappy, st.happy);
