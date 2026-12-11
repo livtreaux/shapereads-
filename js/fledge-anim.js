@@ -104,7 +104,7 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     ready = true;
     owl.appendChild(cv);
-    owl.classList.add("gl");          /* CSS hides the fallback <img> once this is set */
+    owl.classList.add("glv");          /* CSS hides the fallback <img> once this is set */
     start();
   };
   src.src = OWLSRC;
