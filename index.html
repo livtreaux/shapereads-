@@ -98,7 +98,7 @@
 <div class="bubble" id="bubble" aria-live="polite"></div></div>
 <div class="card flog"><ul id="flog" role="log" aria-label="Conversation with Fledge"></ul>
 <div class="chips fq" id="fq2"><button class="chip">Ask me a question</button><button class="chip">Tell me about this book</button><button class="chip">I have a hard choice</button><button class="chip">What should I read next?</button></div>
-<form id="fform" autocomplete="off"><label for="fin" class="vh">Message Fledge</label><input type="text" id="fin" maxlength="200" placeholder="Talk to Fledge about your book..."><button type="submit" class="btn primary">Send</button></form></div>
+<form id="fform" autocomplete="off"><label for="fin" class="vh">Message Fledge</label><input type="text" id="fin" maxlength="200" placeholder="Talk to Fledge about your book..."><button type="button" class="btn mic" id="micBtn" aria-pressed="false" aria-label="Dictate your message" title="Dictate your message" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button type="submit" class="btn primary">Send</button></form></div>
 </section>
 <section id="catalog" class="view" hidden>
 <div class="roomtop"><button class="btn" id="catBack">← Forest Library</button><h2>Book Catalog</h2><span class="mood" id="catCount"></span></div>
@@ -469,6 +469,41 @@ function openFledge(){
 $("chatFledge").onclick=openFledge;
 $("fBack").onclick=function(){if(synth)synth.cancel();talk(false);show(fromView&&fromView!=="fledgeView"?fromView:"home")};
 $("fform").onsubmit=function(e){e.preventDefault();var t=$("fin").value.trim();if(!t||thinking)return;$("fin").value="";fAsk(t)};
+ /* voice dictation (Web Speech API) */
+(function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mb=$("micBtn"),inp=$("fin");
+ if(!mb)return;
+ if(!SR){mb.hidden=true;return}
+ mb.hidden=false;
+ var rec=null,on=false,base="",fin="",ph=inp.placeholder;
+ function paint(){
+  mb.classList.toggle("rec",on);mb.setAttribute("aria-pressed",on);
+  mb.setAttribute("aria-label",on?"Stop dictation":"Dictate your message");
+  mb.title=on?"Stop dictation":"Dictate your message";
+  inp.placeholder=on?"Listening…":ph;
+ }
+ function stop(){if(rec&&on){try{rec.stop()}catch(e){}}}
+ function start(){
+  if(thinking)return;
+  if(synth)synth.cancel();clearTimeout(talkT);talk(false);
+  rec=new SR();rec.lang=navigator.language||"en-US";rec.interimResults=true;rec.continuous=false;
+  base=inp.value.trim();fin="";
+  rec.onstart=function(){on=true;paint()};
+  rec.onresult=function(e){
+   var interim="";
+   for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else interim+=r[0].transcript}
+   inp.value=(base+" "+fin+interim).replace(/\s+/g," ").trim().slice(0,inp.maxLength>0?inp.maxLength:200);
+  };
+  rec.onerror=function(e){
+   if(e.error==="not-allowed"||e.error==="service-not-allowed"){mb.disabled=true;mb.title="Microphone access is blocked in this browser";ph="Microphone blocked. Type your message instead."}
+  };
+  rec.onend=function(){on=false;paint();inp.focus()};
+  try{rec.start()}catch(e){on=false;paint()}
+ };
+ mb.onclick=function(){on?stop():start()};
+ $("fform").addEventListener("submit",stop);
+ $("fBack").addEventListener("click",stop);
+})();
 function spark(x,y,n){
  var st=$("fpet"),r=st.getBoundingClientRect();
  for(var i=0;i<n;i++){var e=document.createElement("span");e.className="pt";e.style.left=(x-r.left-8)+"px";e.style.top=(y-r.top-8)+"px";
