@@ -30,7 +30,12 @@
     nz = clamp(nz, MIN, MAX);
     var k = nz / z; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; z = nz; apply();
   }
-  function zoomBy(f) { zoomAt(z * f, sc.clientWidth / 2, sc.clientHeight / 2); }
+  /* the scene can be larger than the visible stage (cover fit), so zoom about the centre of what is actually on screen */
+  function stageRect() { return (sc.parentNode || sc).getBoundingClientRect(); }
+  function zoomBy(f) {
+    var r = sc.getBoundingClientRect(), v = stageRect();
+    zoomAt(z * f, clamp(v.left + v.width / 2 - r.left, 0, r.width), clamp(v.top + v.height / 2 - r.top, 0, r.height));
+  }
   function reset() { z = 1; tx = 0; ty = 0; apply(); }
   function local(e) { var r = sc.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 
@@ -101,7 +106,7 @@
   /* tabbing to a treehouse that is off-screen while zoomed: slide it into view */
   sc.addEventListener("focusin", function (e) {
     var el = e.target; if (z <= 1 || !el.classList || !el.classList.contains("hs")) return;
-    var r = el.getBoundingClientRect(), s = sc.getBoundingClientRect(), m = 24;
+    var r = el.getBoundingClientRect(), s = stageRect(), m = 24;
     if (r.left < s.left + m) tx += s.left + m - r.left; else if (r.right > s.right - m) tx -= r.right - (s.right - m);
     if (r.top < s.top + m) ty += s.top + m - r.top; else if (r.bottom > s.bottom - m) ty -= r.bottom - (s.bottom - m);
     apply();
