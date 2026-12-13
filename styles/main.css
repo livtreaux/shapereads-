@@ -714,28 +714,46 @@ textarea{resize:vertical;min-height:84px}
 /* animated Fledge canvas (js/forest-fledge.js): soft-edged so it melts into the picture */
 .ffl{position:absolute;display:block;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 100%);mask-image:radial-gradient(closest-side,#000 93%,transparent 100%)}
 
-/* one page, no scrolling: the whole 16:9 scene is scaled to whatever room is left under the header */
+/* ===== Forest Library: full-bleed, one viewport, zero scroll =====
+   The scene keeps its exact 16:9 box, so every treehouse hotspot, the lights and the Fledge canvas
+   (all positioned in % of that box) stay locked to the artwork. We only change how big the box is:
+   it is scaled to COVER the stage, so there are no side bars, and any overflow is cropped by the stage. */
 @media(min-height:520px){
  body:has(#forest:not([hidden])) #app:not([hidden]){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
  body:has(#forest:not([hidden])) .top{flex:none}
- body:has(#forest:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;padding:.4rem .75rem 4.6rem;gap:.4rem}
- #forest{flex:1;min-height:0;display:flex;flex-direction:column}
- #forest .sec-h{flex:none;margin:0 0 .4rem;padding:0 .25rem;gap:.15rem .8rem}
- #forest .sec-h h2{font-size:1.3rem;margin:0}
- #forest .sec-h p{font-size:.88rem;margin:0}
- #forest .stagewrap{position:relative;flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center;background:#10281c;border-radius:14px;overflow:hidden}
- #forest .stagewrap>.scene.bleed{width:min(100cqw,177.7778cqh);max-width:none;height:auto;margin:0;border:0;border-radius:10px;touch-action:none}
+ body:has(#forest:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;padding:0 0 calc(32px + env(safe-area-inset-bottom,0px));gap:0}
+ #forest{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+
+ /* title + hint: a small translucent label inside the top-left of the artwork (no layout space used) */
+ #forest .sec-h{position:absolute;z-index:7;top:.6rem;left:.75rem;display:block;max-width:min(24rem,calc(100% - 1.5rem));margin:0;padding:.35rem .8rem .45rem;border-radius:10px;background:rgba(16,40,28,.58);pointer-events:none}
+ #forest .sec-h h2{margin:0;font-size:1.15rem;line-height:1.25;color:#fbf8f1}
+ #forest .sec-h p{margin:.1rem 0 0;font-size:.8rem;line-height:1.3;color:rgba(251,248,241,.82)}
+
+ /* the stage fills everything left between the header strip and the footer */
+ #forest .stagewrap{position:relative;flex:1 1 0;min-height:0;container-type:size;display:block;overflow:hidden;background:#10281c;border-radius:0}
+ /* cover: width = whichever is larger of the stage width or the width that makes a 16:9 box fill the stage height.
+    Centered horizontally; vertical crop (if any) is taken 40% from the top / 60% from the bottom. */
+ #forest .stagewrap>.scene.bleed{--w:max(100cqw,177.7778cqh);position:absolute;box-sizing:border-box;width:var(--w);max-width:none;height:calc(var(--w) * .5625);aspect-ratio:auto;left:calc((100cqw - var(--w)) / 2);top:calc((100cqh - var(--w) * .5625) * .4);margin:0;border:0;border-radius:0;touch-action:none}
+ /* stage taller/narrower than 16:9 (portrait tablets, phones): never crop the sides off the treehouses, show the whole picture instead */
+ @container (max-aspect-ratio: 16/9){
+  #forest .stagewrap>.scene.bleed{--w:100cqw;top:calc((100cqh - var(--w) * .5625) / 2)}
+ }
+ /* zoom control now lives on the stage (see index.html), so it rests in the visible bottom-right corner */
+ #forest .zoomctl{right:max(12px,env(safe-area-inset-right,0px));bottom:12px}
 }
 @media(min-height:520px) and (min-width:761px){
- body:has(#forest:not([hidden])) main{padding-bottom:2.6rem}
- body:has(#forest:not([hidden])) .top{padding:.3rem .9rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));gap:.4rem}
- body:has(#forest:not([hidden])) .top .crest{height:32px;width:auto}
- body:has(#forest:not([hidden])) .top .wordmark{font-size:1.2rem}
- body:has(#forest:not([hidden])) .top .btn{min-height:34px;padding:.2rem .8rem;font-size:.88rem}
+ body:has(#forest:not([hidden])) .top{padding:.3rem .9rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));gap:.3rem .4rem}
+ body:has(#forest:not([hidden])) .top .crest{height:30px;width:auto}
+ body:has(#forest:not([hidden])) .top .wordmark{font-size:1.15rem}
+ body:has(#forest:not([hidden])) .top .btn{min-height:32px;padding:.15rem .8rem;font-size:.86rem}
  body:has(#forest:not([hidden])) .infobar{padding-top:.3rem;gap:.5rem}
- body:has(#forest:not([hidden])) .infobar button{min-height:38px;padding:.15rem .7rem;gap:.15rem}
- body:has(#forest:not([hidden])) .infobar .nesticon{width:48px}
- body:has(#forest:not([hidden])) #foot{padding:.05rem 1rem calc(.05rem + env(safe-area-inset-bottom,0px));font-size:.8rem}
+ body:has(#forest:not([hidden])) .infobar button{min-height:34px;padding:.1rem .7rem;gap:.1rem}
+ body:has(#forest:not([hidden])) .infobar .tctl button{min-height:30px;min-width:30px;width:30px;height:30px}
+ body:has(#forest:not([hidden])) .infobar .nesticon{width:44px}
+}
+/* footer: slim fixed strip with a known height, so the stage can reserve exactly that much room */
+@media(min-height:520px){
+ body:has(#forest:not([hidden])) #foot{box-sizing:border-box;height:calc(32px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;padding:0 1rem env(safe-area-inset-bottom,0px);font-size:.8rem}
  body:has(#forest:not([hidden])) #foot button{min-height:28px}
 }
 /* very short screens (phone landscape): keep the normal flow; the page may scroll, zoom still works */
