@@ -692,3 +692,51 @@ textarea{resize:vertical;min-height:84px}
  #fform input{min-height:40px;padding:.4rem .8rem}
  #fform .btn{min-height:40px}
 }
+/* ===== Forest Library: one-viewport fit + zoom controls + Fledge WebGL overlay ===== */
+
+/* pan/zoom wrapper (moved by js/forest-zoom.js); #zoomer keeps its own "step inside" animation */
+.pan{position:absolute;inset:0;transform-origin:0 0;transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(var(--zs,1));transition:transform .28s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.pan.dragging{transition:none}
+.scene.zoomed{cursor:grab}
+.scene.zoomed .pan.dragging{cursor:grabbing}
+.scene:focus-visible{outline:3px solid var(--brass,#b5832c);outline-offset:-3px}
+
+/* zoom controls (sit outside #pan, so they never scale) */
+.zoomctl{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(27,67,50,.92);border:1px solid #b5832c;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.zoomctl button{min-width:36px;min-height:36px;padding:0 .5rem;border:0;border-radius:999px;background:transparent;color:#fbf8f1;font:600 1.15rem/1 var(--sans,inherit);cursor:pointer}
+.zoomctl button:hover:not(:disabled){background:rgba(255,222,140,.22)}
+.zoomctl button:focus-visible{outline:2px solid #f2cf7a;outline-offset:1px}
+.zoomctl button:disabled{opacity:.4;cursor:default}
+.zoomctl .zreset{font-size:.82rem;padding:0 .8rem}
+.zoomctl .zr{min-width:3.4ch;padding:0 .3rem;text-align:center;font-size:.78rem;color:#f2cf7a;font-variant-numeric:tabular-nums}
+@media(pointer:coarse){.zoomctl button{min-width:44px;min-height:44px}}
+
+/* animated Fledge canvas (js/forest-fledge.js): soft-edged so it melts into the picture */
+.ffl{position:absolute;display:block;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 100%);mask-image:radial-gradient(closest-side,#000 93%,transparent 100%)}
+
+/* one page, no scrolling: the whole 16:9 scene is scaled to whatever room is left under the header */
+@media(min-height:520px){
+ body:has(#forest:not([hidden])) #app:not([hidden]){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+ body:has(#forest:not([hidden])) .top{flex:none}
+ body:has(#forest:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;padding:.4rem .75rem 4.6rem;gap:.4rem}
+ #forest{flex:1;min-height:0;display:flex;flex-direction:column}
+ #forest .sec-h{flex:none;margin:0 0 .4rem;padding:0 .25rem;gap:.15rem .8rem}
+ #forest .sec-h h2{font-size:1.3rem;margin:0}
+ #forest .sec-h p{font-size:.88rem;margin:0}
+ #forest .stagewrap{position:relative;flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center;background:#10281c;border-radius:14px;overflow:hidden}
+ #forest .stagewrap>.scene.bleed{width:min(100cqw,177.7778cqh);max-width:none;height:auto;margin:0;border:0;border-radius:10px;touch-action:none}
+}
+@media(min-height:520px) and (min-width:761px){
+ body:has(#forest:not([hidden])) main{padding-bottom:2.6rem}
+ body:has(#forest:not([hidden])) .top{padding:.3rem .9rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));gap:.4rem}
+ body:has(#forest:not([hidden])) .top .crest{height:32px;width:auto}
+ body:has(#forest:not([hidden])) .top .wordmark{font-size:1.2rem}
+ body:has(#forest:not([hidden])) .top .btn{min-height:34px;padding:.2rem .8rem;font-size:.88rem}
+ body:has(#forest:not([hidden])) .infobar{padding-top:.3rem;gap:.5rem}
+ body:has(#forest:not([hidden])) .infobar button{min-height:38px;padding:.15rem .7rem;gap:.15rem}
+ body:has(#forest:not([hidden])) .infobar .nesticon{width:48px}
+ body:has(#forest:not([hidden])) #foot{padding:.05rem 1rem calc(.05rem + env(safe-area-inset-bottom,0px));font-size:.8rem}
+ body:has(#forest:not([hidden])) #foot button{min-height:28px}
+}
+/* very short screens (phone landscape): keep the normal flow; the page may scroll, zoom still works */
+@media(max-height:519px){.scene.zoomed{touch-action:none}}
