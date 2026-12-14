@@ -19,7 +19,7 @@
 <button class="btn primary tapbtn" id="tapBtn">Tap to begin</button>
 </section>
 <section id="gate" aria-label="Welcome" inert>
-<div class="gtop"><div class="gbrand"><svg viewBox="0 0 744 528" width="46" height="33" aria-hidden="true"><use href="#crest"/></svg><span class="wordmark">Shape<em>reads</em></span></div><div class="acts"><button class="btn" data-auth="in">Sign In</button><button class="btn primary" data-auth="up">Create an Account</button></div></div>
+<div class="gtop"><div class="gbrand"><svg viewBox="0 0 744 528" width="46" height="33" aria-hidden="true"><use href="#crest"/></svg><span class="wordmark">Shape<em>reads</em></span></div><div class="acts"><button type="button" class="btn ambbtn" aria-label="Ambient sound" aria-pressed="true" title="Turn ambient sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="aw" d="M15.6 9.2a4.2 4.2 0 010 5.6"/><path class="aw" d="M18.2 6.6a8 8 0 010 10.8"/><path class="as" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="btn" data-auth="in">Sign In</button><button class="btn primary" data-auth="up">Create an Account</button></div></div>
 <nav class="dots2" aria-label="Welcome sections"><button class="dt" aria-label="Section 1: Core values" aria-current="true"></button><button class="dt" aria-label="Section 2: Fledge"></button><button class="dt" aria-label="Section 3: The Perch"></button><button class="dt" aria-label="Section 4: The Nest"></button><button class="dt" aria-label="Section 5: Treehouses"></button><button class="dt" aria-label="Section 6: Founder’s note"></button><button class="dt" aria-label="Section 7: Readers’ corner"></button></nav>
 <section class="pane" data-i="0">
 <header class="mast"><svg class="crest" viewBox="0 0 744 528" role="img" aria-label="Shapereads logo"><use href="#crest"/></svg><div><div class="wordmark">Shape<em>reads</em></div><p class="tagline">Classics that shape character.</p></div></header>
@@ -64,6 +64,7 @@
 <button class="btn" id="catBtn">All Books</button>
 <button class="btn" id="profBtn">Reader Profile</button>
 <button class="btn iconbtn" id="themeBtn" aria-pressed="false" aria-label="Switch to dark mode" title="Dark / light mode"></button>
+ <button type="button" class="btn ambbtn" aria-label="Ambient sound" aria-pressed="true" title="Turn ambient sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="aw" d="M15.6 9.2a4.2 4.2 0 010 5.6"/><path class="aw" d="M18.2 6.6a8 8 0 010 10.8"/><path class="as" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <div class="infobar"><button id="goalBtn" aria-label="Reading goal: view or update"><span class="gtxt" id="goalTxt">Set a reading goal</span><span class="gbar"><i id="goalBar"></i></span></button>
 <div class="tm" id="tm" role="group" aria-label="Pomodoro reading timer"><div class="tmrow"><span class="tmode" id="tmMode">Focus</span><span class="tclock" id="tmClock" role="timer">25:00</span><span class="tctl"><button type="button" id="tmPlay" aria-label="Start timer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" id="tmReset" aria-label="Reset timer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg></button><button type="button" id="tmSet" aria-label="Timer settings"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button></span></div><div class="tmrow2"><span class="gbar"><i id="tmBar"></i></span><span class="tlab" id="tmLab"></span></div></div>
 <button id="dayBtn" class="dp" aria-label="Daily challenge"><span class="pip" id="dayPip"></span><span class="gtxt" id="dayTxt">Daily challenge</span></button>
@@ -800,5 +801,6 @@ renderGrid(quizDone());renderNest();
  <script src="js/scene-fx.js"></script>
  <script src="js/forest-zoom.js"></script>
 <script src="js/forest-fledge.js"></script>
+ <script src="js/ambient.js"></script>
 </body>
 </html>
