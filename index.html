@@ -716,7 +716,7 @@ $("bkBack").onclick=function(){$("roomBack").click()};
 $("bkPerch").onclick=function(){$("askQ").click()};
 $("bkNest").onclick=function(){openNest()};
 $("bkChat").onclick=function(){openFledge()};
-$("qClose").onclick=function(){$("qCard").hidden=true};
+$("qClose").onclick=function(){show("room")};
 var mode="in";
 function setMode(m){mode=m;$("authT").textContent=m==="in"?"Sign In":"Create an Account";$("aNameRow").hidden=m==="in";$("aName").required=m!=="in";$("aSubmit").textContent=m==="in"?"Sign In":"Create Account";$("aSwap").textContent=m==="in"?"New here? Create an account":"Already have an account? Sign in";$("aErr").textContent="";$("aPass").autocomplete=m==="in"?"current-password":"new-password";$("aPass").minLength=m==="in"?1:8}
 function openAuth(m){setMode(m);$("authDlg").showModal()}
