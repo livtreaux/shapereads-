@@ -234,3 +234,4 @@ main:has(#room.reading:not([hidden])){max-width:none;width:100%;margin:0;padding
 @media(max-width:480px){main:has(#room.reading:not([hidden])){padding-bottom:76px}}
 /* phones: the tall header left the page almost no height, so keep the room readable and let it scroll */
 @media(max-width:480px){#room.reading:not([hidden]){height:max(calc(var(--rh,70vh) + 36px),620px)}}
+#spreadBtn[aria-pressed="true"]{background:transparent;color:var(--cream);border-color:rgba(214,172,92,.7)}
