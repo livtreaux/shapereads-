@@ -189,3 +189,48 @@ main:has(#room.reading:not([hidden])){padding-top:12px;padding-bottom:12px}
 }
 @media(max-width:480px){.sidebtn{width:44px;height:44px;padding:0;border-radius:50%}.sidebtn .lb{display:none}.bkbtn{padding:.3rem .75rem}}
 @media(prefers-reduced-motion:reduce){.bksel{animation:none}.sidebtn,.bkmark,.bkprog .gbar i{transition:none}}
+
+/* ===== Reading room: full bleed ===== */
+main:has(#room.reading:not([hidden])){max-width:none;width:100%;margin:0;padding:0 0 52px;gap:0}
+#room.reading:not([hidden]){gap:0;height:calc(var(--rh,70vh) + 36px)}
+#room.reading .bk{max-width:none;border:0;border-radius:0;box-shadow:none}
+
+/* tablet and desktop: fill exactly what is left between header and footer (same idea as the Forest) */
+@media(min-width:761px) and (min-height:520px){
+  body:has(#room.reading:not([hidden])) #app:not([hidden]){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  body:has(#room.reading:not([hidden])) .top{flex:none;padding:.3rem .9rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));gap:.3rem .4rem}
+  body:has(#room.reading:not([hidden])) .top .crest{height:30px;width:auto}
+  body:has(#room.reading:not([hidden])) .top .wordmark{font-size:1.15rem}
+  body:has(#room.reading:not([hidden])) .top .btn{min-height:32px;padding:.15rem .8rem;font-size:.86rem}
+  body:has(#room.reading:not([hidden])) .infobar{padding-top:.3rem;gap:.5rem}
+  body:has(#room.reading:not([hidden])) .infobar button{min-height:34px;padding:.1rem .7rem;gap:.1rem}
+  body:has(#room.reading:not([hidden])) .infobar .tctl button{min-height:30px;min-width:30px;width:30px;height:30px}
+  body:has(#room.reading:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 0 calc(32px + env(safe-area-inset-bottom,0px))}
+  body:has(#room.reading:not([hidden])) #foot{box-sizing:border-box;height:calc(32px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;padding:0 1rem env(safe-area-inset-bottom,0px);font-size:.8rem}
+  body:has(#room.reading:not([hidden])) #foot button{min-height:28px}
+  #room.reading:not([hidden]){flex:1 1 0;min-height:0;height:auto}
+}
+
+/* book width follows the height available, so wide screens never stretch it flat */
+@media(min-width:821px){
+  .bkstage{--bkw:clamp(900px,calc((100dvh - 230px) * 2.5),1560px);grid-template-columns:56px minmax(0,var(--bkw)) 56px;justify-content:center}
+  .bkstage:has(.bkpages:not(.spread)){--bkw:920px}
+}
+
+/* ===== Companion emblems ===== */
+.sidebtn{width:52px;height:52px;padding:0;border:0;background:none;filter:drop-shadow(0 3px 5px rgba(20,10,2,.55));transition:transform .15s,filter .15s}
+.sidebtn svg{display:block;width:52px;height:52px;flex:none}
+.sidebtn:hover{background:none;transform:translateY(-2px);filter:drop-shadow(0 0 7px rgba(240,198,110,.85))}
+.sidebtn:active{transform:scale(.94);filter:brightness(.9) drop-shadow(0 1px 2px rgba(20,10,2,.6))}
+.sidebtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:820px){
+  .sidebtn{width:auto;height:48px;padding:0 .8rem 0 2px;border-radius:999px;background:var(--wood)}
+  .sidebtn:hover{background:#4a321a}
+  .sidebtn svg{width:44px;height:44px}
+}
+@media(max-width:480px){.sidebtn{width:48px;height:48px;padding:0;border-radius:50%;background:none}.sidebtn svg{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.sidebtn{transition:none}}
+/* phones: the footer wraps to two lines, so leave room to scroll clear of it */
+@media(max-width:480px){main:has(#room.reading:not([hidden])){padding-bottom:76px}}
+/* phones: the tall header left the page almost no height, so keep the room readable and let it scroll */
+@media(max-width:480px){#room.reading:not([hidden]){height:max(calc(var(--rh,70vh) + 36px),620px)}}
