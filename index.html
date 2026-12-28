@@ -707,6 +707,7 @@ function rebuild(){
  if($("reader").hidden||$("bkMain").hidden||!LIB[cur.t]||!LIB[cur.t].chapters.length)return;
  var sp=spreadOn();bkEnd();
  $("reader").style.setProperty("--bkfs",rd.fs+"rem");$("spreadBtn").setAttribute("aria-pressed",rd.spread);
+  $("spreadBtn").textContent=rd.spread?"One-page spread":"Two-page spread";$("spreadBtn").setAttribute("aria-label",rd.spread?"One-page spread (two pages showing now)":"Two-page spread (one page showing now)");
  $("fsUp").disabled=rd.fs>=1.9;$("fsDown").disabled=rd.fs<=1;
  /* apply the layout FIRST, then measure it */
  $("bkpages").classList.toggle("spread",sp);$("pgR").hidden=!sp;$("pgL").className="bkpage "+(sp?"l":"r");
