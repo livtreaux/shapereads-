@@ -84,15 +84,15 @@
 <div class="bkstage" id="bkMain">
 <nav class="bkribbon" id="bkToc" aria-label="Chapters"><button type="button" class="bkmark" id="tocBtn" aria-expanded="false" aria-controls="tocPanel">Chapters</button><div class="bktoc" id="tocPanel" hidden><p class="tochd">Chapters</p><ol id="tocList"></ol></div></nav>
 <div class="bkcenter">
-<div class="bktop"><button type="button" class="bkbtn" id="bkBack">← Forest</button><p class="bkhint" id="bkHint" role="note" hidden><span>✨ Tip: Highlight any text on the page to save it directly to your Nest!</span><button type="button" class="bkgot" id="bkHintOk">Got it</button></p><div class="bkcomfort" role="group" aria-label="Reading comfort"><button type="button" class="bkbtn" id="fsDown" aria-label="Smaller text">A−</button><button type="button" class="bkbtn" id="fsUp" aria-label="Larger text">A+</button><button type="button" class="bkbtn" id="spreadBtn" aria-pressed="false">Two-page spread</button></div></div>
+<div class="bktop"><button type="button" class="bkbtn" id="bkBack">← Forest</button><p class="bkhint" id="bkHint" role="note" hidden><span>✨ Tip: Highlight any text on the page to save it directly to your Nest!</span><button type="button" class="bkgot" id="bkHintOk">Got it</button></p><div class="bkcomfort" role="group" aria-label="Reading comfort"><button type="button" class="bkbtn" id="fsDown" aria-label="Smaller text">A−</button><button type="button" class="bkbtn" id="fsUp" aria-label="Larger text">A+</button><button type="button" class="bkbtn bkread" id="bkReadBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="bkReadLbl">Read aloud</span></button><button type="button" class="bkbtn" id="spreadBtn" aria-pressed="false">Two-page spread</button></div></div>
 <div class="bkbook"><div class="bkpages" id="bkpages"><article class="bkpage r" id="pgL"><div class="bkrun"></div><div class="bkbody"></div><span class="bkn"></span></article><article class="bkpage r" id="pgR" hidden><div class="bkrun"></div><div class="bkbody"></div><span class="bkn"></span></article></div>
 <div class="bkfoot"><button type="button" class="bkbtn" id="pPrev">← Prev</button><div class="bkprog"><span id="bkLabel"></span><span class="gbar"><i id="bkBar"></i></span></div><button type="button" class="bksavep" id="pSave" title="Highlight text first to save just that line">Save passage to The Nest</button><button type="button" class="bkbtn" id="pNext">Next →</button></div></div>
 </div>
 <aside class="bkside" aria-label="Reading companions">
-<button type="button" class="sidebtn" id="bkPerch" data-tip="The Perch" aria-label="Enter The Perch"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23.5" fill="#d6ac5c"/><circle cx="24" cy="24" r="21" fill="#1b4332"/><circle cx="24" cy="24" r="18.6" fill="none" stroke="#d6ac5c" stroke-width=".8" opacity=".6"/><path d="M14.5 13l5 3.200q4.500-1.800 9 0l5-3.200V26c0 6-4 9.500-9.500 9.500S14.500 32 14.500 26z" fill="#f6e9c8"/><g fill="#d6ac5c"><circle cx="19.600" cy="22" r="4.200"/><circle cx="28.400" cy="22" r="4.200"/></g><g fill="#2f2212"><circle cx="19.600" cy="22" r="2.200"/><circle cx="28.400" cy="22" r="2.200"/></g><path d="M22 25.500h4L24 29z" fill="#9a6b1f"/><path d="M10 36h28" stroke="#b5832c" stroke-width="3" stroke-linecap="round"/></svg><span class="lb">Perch</span></button>
-<button type="button" class="sidebtn" id="bkNest" data-tip="The Nest" aria-label="Open The Nest"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23.5" fill="#d6ac5c"/><circle cx="24" cy="24" r="21" fill="#6b2220"/><circle cx="24" cy="24" r="18.6" fill="none" stroke="#d6ac5c" stroke-width=".8" opacity=".6"/><g fill="#f6e9c8" stroke="#6b2220" stroke-width="1.200"><ellipse cx="17.500" cy="23" rx="5" ry="6.500"/><ellipse cx="30.500" cy="23" rx="5" ry="6.500"/><ellipse cx="24" cy="20.500" rx="5.500" ry="7.500"/></g><path d="M9 25.500h30c-1 7.500-7.500 11.500-15 11.500S10 33 9 25.500z" fill="#d6ac5c"/><path d="M11 29c8 4.500 18 4.500 26 0M15 33.500c5.500 2 12.500 2 18 0M14 26.500l11 9M34 26.500l-11 9" fill="none" stroke="#7a4f22" stroke-width="1.300" stroke-linecap="round"/></svg><span class="lb">Nest</span></button>
-<button type="button" class="sidebtn" id="bkChat" data-tip="Chat with Fledge" aria-label="Chat with Fledge"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23.5" fill="#d6ac5c"/><circle cx="24" cy="24" r="21" fill="#f3e7c8"/><circle cx="24" cy="24" r="18.6" fill="none" stroke="#d6ac5c" stroke-width=".8" opacity=".6"/><path d="M15 13h18a5 5 0 015 5v9a5 5 0 01-5 5h-9l-8 6v-6h-1a5 5 0 01-5-5v-9a5 5 0 015-5z" fill="#1b4332"/><g fill="#f6e9c8"><circle cx="17" cy="22.500" r="2.300"/><circle cx="24" cy="22.500" r="2.300"/><circle cx="31" cy="22.500" r="2.300"/></g></svg><span class="lb">Chat</span></button></aside></div>
-<button type="button" class="bksel" id="bkSel" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C12 5 7 10 6 18l-2 3 3-1c8-1 13-6 13-16z"/><path d="M6 18L15 9"/></svg>Save to Nest</button>
+<button type="button" class="sidebtn" id="bkPerch" data-tip="The Perch" aria-label="Enter The Perch"><img src="assets/icon-perch.png" alt=""><span class="lb">Perch</span></button>
+<button type="button" class="sidebtn" id="bkNest" data-tip="The Nest" aria-label="Open The Nest"><img src="assets/icon-nest.png" alt=""><span class="lb">Nest</span></button>
+<button type="button" class="sidebtn" id="bkChat" data-tip="Chat with Fledge" aria-label="Chat with Fledge"><img src="assets/icon-chat.png" alt=""><span class="lb">Chat</span></button></aside></div>
+<div class="bksel" id="bkSel" role="group" aria-label="Selected text" hidden><button type="button" id="bkSelSave"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C12 5 7 10 6 18l-2 3 3-1c8-1 13-6 13-16z"/><path d="M6 18L15 9"/></svg>Save to Nest</button><button type="button" id="bkSelRead"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>Read aloud</button></div>
 <div id="bkMeasure" class="bkbody" aria-hidden="true"></div></div>
 </section>
 <section id="perchView" class="view" hidden>
@@ -638,7 +638,7 @@ function lipPulse(a){lip.tgt=a;lip.last=Date.now();lipKick();setTimeout(function
 function lipStart(){lip.spk=true;lip.last=Date.now();clearInterval(lip.iv);lip.iv=setInterval(function(){if(lip.spk&&Date.now()-lip.last>300&&Math.random()>.18)lipPulse(.45+Math.random()*.5)},210);lipPulse(.7)}
 function lipStop(){lip.spk=false;clearInterval(lip.iv);lip.tgt=0;lipKick()}
 function lipWord(text,e){if(!lip.spk)return;var i=(e&&e.charIndex)||0,w=(e&&e.charLength)?text.substr(i,e.charLength):text.substr(i,6),n=Math.max(1,(w.match(/[aeiouy]+/gi)||[]).length);for(var k=0;k<Math.min(n,4);k++)(function(k){setTimeout(function(){if(lip.spk)lipPulse(.5+Math.random()*.5)},k*185)})(k)}
-function greetStop(){if(synth)synth.cancel();var a=$("greetAv");if(a)a.classList.remove("speaking")}
+function greetStop(){bkStopRead();if(synth)synth.cancel();var a=$("greetAv");if(a)a.classList.remove("speaking")}
 function greetSpeak(){
  var t=$("greetMsg").textContent,a=$("greetAv");greetStop();
  if(!t||view!=="room"||muted||!synth||!window.SpeechSynthesisUtterance)return;
@@ -646,6 +646,37 @@ function greetSpeak(){
  u.onstart=function(){a.classList.add("speaking")};u.onend=u.onerror=function(){a.classList.remove("speaking")};
  synth.speak(u);
 }
+/* read aloud: same synth, voice, rate and pitch as Fledge */
+var bkJob=null,bkUtt=null;
+function bkReadState(on){$("bkReadBtn").classList.toggle("on",on);$("bkReadLbl").textContent=on?"Stop":"Read aloud"}
+function bkStopRead(){if(!bkJob)return;bkJob=null;synth.cancel();bkReadState(false)}
+/* short chunks: some browsers cut off long utterances partway */
+function bkChunks(t){var out=[],c="";t.split(/\s+/).forEach(function(w){if(!w)return;if(c&&c.length+w.length>180){out.push(c);c=""}c=c?c+" "+w:w;if(c.length>60&&/[.!?]["'”’)]*$/.test(w)){out.push(c);c=""}});if(c)out.push(c);return out}
+function bkSay(blocks){
+ if(!synth||!window.SpeechSynthesisUtterance)return;
+ greetStop();synth.cancel();
+ var q=[],job=bkJob={};blocks.forEach(function(t){q=q.concat(bkChunks(t))});
+ bkReadState(true);
+ (function next(){
+  if(bkJob!==job)return;
+  if(!q.length){bkJob=null;bkReadState(false);return}
+  var u=bkUtt=new SpeechSynthesisUtterance(q.shift());if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.95;u.pitch=1.08;
+  u.onend=next;u.onerror=function(){if(bkJob===job){bkJob=null;bkReadState(false)}};
+  synth.speak(u);
+ })();
+}
+function bkPageText(){
+ var out=[];
+ [rd.flat[rd.k],spreadOn()?rd.flat[rd.k+1]:null].forEach(function(f){
+  if(!f)return;
+  if(f.first){var ch=LIB[cur.t].chapters[f.ci];out.push("Chapter "+ch.number+". "+ch.title+".")}
+  f.paras.forEach(function(p){if(p.c&&out.length)out[out.length-1]+=" "+p.t;else out.push(p.t)});
+ });
+ return out;
+}
+$("bkReadBtn").onclick=function(){if(bkJob)bkStopRead();else bkSay(bkPageText())};
+if(!synth||!window.SpeechSynthesisUtterance){$("bkReadBtn").hidden=true;$("bkSelRead").hidden=true}
+window.addEventListener("pagehide",bkStopRead);
 function paintGMute(){var b=$("gMute");b.setAttribute("aria-pressed",muted);b.setAttribute("aria-label",muted?"Unmute Fledge’s voice":"Mute Fledge’s voice");b.title=muted?"Unmute":"Mute";b.innerHTML=muted?SPK0:SPK1}
 $("gMute").onclick=function(){muted=!muted;store.set("shapereads.fledgeMute",muted);if(muted)greetStop();paintGMute();paintV()};
 $("gReplay").onclick=function(){if(muted){muted=false;store.set("shapereads.fledgeMute",false);paintGMute();paintV()}greetSpeak()};
@@ -732,6 +763,7 @@ function turn(dir){
  if(turning||!rd.flat.length)return;
  var sp=spreadOn(),step=sp?2:1,from=rd.k,to=Math.max(0,Math.min(from+dir*step,rd.flat.length-1)),F=rd.flat;
  if(to===from)return;
+  bkStopRead();
  if(RM()||Math.abs(to-from)!==step){showPage(to);return}
  var wrap=$("bkpages"),L=$("pgL"),R=$("pgR"),host=(sp&&dir>0)?R:L,css="left:"+host.offsetLeft+"px;top:"+host.offsetTop+"px;width:"+host.offsetWidth+"px;height:"+host.offsetHeight+"px",
  front,back=null,cast="",under=function(){},after=function(){};
@@ -750,34 +782,35 @@ function turn(dir){
 $("pPrev").onclick=function(){turn(-1)};
 $("pNext").onclick=function(){turn(1)};
 $("tocBtn").onclick=function(e){e.stopPropagation();toggleToc()};
-$("tocList").onclick=function(e){var b=e.target.closest?e.target.closest(".tocitem"):null;if(!b)return;var c=+b.dataset.c,k=0;for(var i=0;i<rd.flat.length;i++)if(rd.flat[i].ci===c){k=i;break}showPage(k);toggleToc(false)};
+$("tocList").onclick=function(e){var b=e.target.closest?e.target.closest(".tocitem"):null;if(!b)return;bkStopRead();var c=+b.dataset.c,k=0;for(var i=0;i<rd.flat.length;i++)if(rd.flat[i].ci===c){k=i;break}showPage(k);toggleToc(false)};
 $("fsUp").onclick=function(){rd.fs=Math.min(1.9,+(rd.fs+.1).toFixed(2));store.set("shapereads.bkfs",rd.fs);rebuild()};
 $("fsDown").onclick=function(){rd.fs=Math.max(1,+(rd.fs-.1).toFixed(2));store.set("shapereads.bkfs",rd.fs);rebuild()};
-$("spreadBtn").onclick=function(){rd.spread=!rd.spread;store.set("shapereads.bkspread",rd.spread);rebuild()};
+$("spreadBtn").onclick=function(){bkStopRead();rd.spread=!rd.spread;store.set("shapereads.bkspread",rd.spread);rebuild()};
 /* first-timer note */
 function bkDismissHint(){if(!store.get(BK_HINT,false))store.set(BK_HINT,true);$("bkHint").hidden=true}
 $("bkHintOk").onclick=bkDismissHint;
 /* highlight to save */
-var bkSelBtn=$("bkSel"),bkTxt="",bkDrag=false,bkSelT;
+var bkSelBtn=$("bkSel"),bkTxt="",bkFull="",bkDrag=false,bkSelT;
 function bkHideSel(){bkTxt="";bkSelBtn.hidden=true}
 function bkBody(n){var e=n&&(n.nodeType===1?n:n.parentElement),b=e&&e.closest?e.closest(".bkbody"):null;return b&&$("bkpages").contains(b)&&!b.closest(".leaf")?b:null}
 function bkRead(){
  var s=window.getSelection?window.getSelection():null;if(!s||s.isCollapsed||!s.rangeCount)return null;
  var r=s.getRangeAt(0);if(!bkBody(r.startContainer)||!bkBody(r.endContainer))return null;
  var t=s.toString().replace(/\s+/g," ").trim();if(t.length<2)return null;
- return{text:t.slice(0,600),rect:r.getBoundingClientRect()};
+ return{text:t.slice(0,600),full:t,rect:r.getBoundingClientRect()};
 }
 function bkUpdateSel(){
  if($("reader").hidden||$("bkMain").hidden||turning){bkHideSel();return}
  var s=bkRead();if(!s){bkHideSel();return}
- bkTxt=s.text;bkSelBtn.hidden=false;
+ bkTxt=s.text;bkFull=s.full;bkSelBtn.hidden=false;
  var w=bkSelBtn.offsetWidth,h=bkSelBtn.offsetHeight,vw=document.documentElement.clientWidth,cx=s.rect.left+s.rect.width/2,
  below=matchMedia("(pointer:coarse)").matches||s.rect.top-h-12<8,x=Math.min(Math.max(cx,w/2+8),vw-w/2-8);
  bkSelBtn.classList.toggle("below",below);bkSelBtn.style.left=x+"px";bkSelBtn.style.top=(below?s.rect.bottom+12:s.rect.top-h-12)+"px";bkSelBtn.style.setProperty("--ax",(cx-x)+"px");
 }
 function bkSave(t){if(!t)return false;addEntry({book:cur.t,line:t,note:""});toast("Saved to Nest ✨");bkDismissHint();return true}
 ["mousedown","pointerdown"].forEach(function(ev){bkSelBtn.addEventListener(ev,function(e){e.preventDefault()});$("pSave").addEventListener(ev,function(e){e.preventDefault()})});
-bkSelBtn.onclick=function(){if(bkSave(bkTxt)){var s=window.getSelection();if(s&&s.removeAllRanges)s.removeAllRanges();bkHideSel()}};
+$("bkSelSave").onclick=function(){if(bkSave(bkTxt)){var s=window.getSelection();if(s&&s.removeAllRanges)s.removeAllRanges();bkHideSel()}};
+$("bkSelRead").onclick=function(){if(bkFull)bkSay([bkFull])};
 $("pSave").onclick=function(){var s=bkRead(),f=rd.flat[rd.k],t=s?s.text:(f&&f.paras[0]?f.paras[0].t.slice(0,300):"");if(bkSave(t)&&s){window.getSelection().removeAllRanges();bkHideSel()}};
 $("bkpages").addEventListener("pointerdown",function(){bkDrag=true;bkHideSel()});
 document.addEventListener("pointerup",function(){if(!bkDrag)return;bkDrag=false;setTimeout(bkUpdateSel,30)});
