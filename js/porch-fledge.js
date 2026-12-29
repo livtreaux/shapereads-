@@ -18,14 +18,13 @@
 
   /* outlines in picture pixels, x,y pairs. Only what is inside them moves, so the railing
      and window behind Fledge stay straight. */
-  var WING = [498,452,515,448,530,435,538,413,547,407,553,415,561,409,570,394,583,387,586,394,583,405,592,402,599,404,599,414,591,427,598,433,594,443,583,450,589,455,584,464,571,470,576,477,567,486,554,489,555,501,544,505,537,516,524,523,512,521,507,483];
   var HEAD = [304,291,318,299,347,309,377,299,407,291,427,275,433,292,460,297,487,291,504,276,507,301,511,314,503,321,515,337,529,357,532,367,526,385,527,399,517,423,507,445,493,453,467,463,430,467,380,464,347,453,323,431,309,410,316,397,309,383,323,370,319,344,306,323];
   function outlines() {
     var c = document.createElement("canvas"); c.width = RW; c.height = RH;
     var x = c.getContext("2d");
     x.fillStyle = "#000"; x.fillRect(0, 0, RW, RH);
     x.globalCompositeOperation = "lighter"; x.lineJoin = "round";
-    [[WING, "255,0,0", 16], [HEAD, "0,255,0", 8]].forEach(function (o) {
+    [[HEAD, "0,255,0", 8]].forEach(function (o) {
       var one = document.createElement("canvas"); one.width = RW; one.height = RH;
       var g = one.getContext("2d");
       g.beginPath();
@@ -46,7 +45,7 @@
   var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}";
   var FS = [
     "precision highp float;",
-    "varying vec2 v;uniform sampler2D T,M;",
+    "varying vec2 v;uniform sampler2D T,M,W,P;",
     "uniform float uBlink,uJaw,uHeadA,uWingA,uWingW,uWingP;",
     "vec2 rot(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(c*d.x-s*d.y,s*d.x+c*d.y);}",
     "void lid(inout vec3 col,vec2 p,vec2 c,vec2 r,vec3 skin){",
@@ -58,20 +57,24 @@
     " col=mix(col,skin*mix(.9,1.,smoothstep(-1.,.4,u.y)),in1);",
     " col=mix(col,vec3(.30,.20,.10),ln*.9);",
     "}",
-    "vec2 mask(vec2 p){return texture2D(M,(p-vec2(" + RX + ".," + RY + "."+"))/vec2(" + RW + ".," + RH + ".)).rg;}",
+    "vec2 uv(vec2 p){return (p-vec2(" + RX + ".," + RY + ".))/vec2(" + RW + ".," + RH + ".);}",
     "void main(){",
     " vec2 p=vec2(" + RX + ".," + RY + ".)+v*vec2(" + RW + ".," + RH + ".);",
-    " /* wing: turns about the shoulder, tip trailing the root */",
-    " vec2 wp=vec2(507.,477.);vec2 wd=p-wp;float wr=length(wd);",
-    " float wa=(uWingA+uWingW*sin(uWingP-wr*.009))*smoothstep(12.,60.,wr);",
-    " vec2 q=wp+rot(wd,-wa*mask(p).r);",
     " /* head: tilts about the neck, fading out into the chest */",
     " vec2 hp=vec2(443.,457.);",
-    " float wh=mask(q).g*(1.-smoothstep(420.,478.,q.y));",
-    " vec2 h=hp+rot(q-hp,-uHeadA*wh);",
+    " float wh=texture2D(M,uv(p)).g*(1.-smoothstep(420.,478.,p.y));",
+    " vec2 h=hp+rot(p-hp,-uHeadA*wh);",
     " /* jaw: the lower mandible moves; + opens further, - closes */",
     " float wj=(1.-smoothstep(.5,1.,length((h-vec2(440.,428.))/vec2(22.,20.))))*smoothstep(411.,429.,h.y);",
     " vec3 col=texture2D(T,(h-vec2(0.,uJaw*wj))/vec2(" + IW + ".," + IH + ".)).rgb;",
+    " /* wing: a rigid cut-out turning about the shoulder. Lift it off (patch behind), turn it, lay it back.",
+    "    Nothing outside the cut-out is ever moved. */",
+    " vec2 wp=vec2(507.,477.);vec2 wd=h-wp;float wr=length(wd);",
+    " float wa=(uWingA+uWingW*sin(uWingP-wr*.009))*smoothstep(12.,60.,wr);",
+    " vec2 q=wp+rot(wd,-wa);",
+    " /* the patch fades in only as the wing actually moves, so at rest this is the original art */",
+    " col=mix(col,texture2D(P,uv(h)).rgb,texture2D(W,uv(h)).b*smoothstep(0.,1.5,abs(wa)*wr));",
+    " col=mix(col,texture2D(T,q/vec2(" + IW + ".," + IH + ".)).rgb,texture2D(W,uv(q)).r);",
     " lid(col,h,vec2(393.8,383.8),vec2(24.,24.),vec3(.95,.875,.74));",
     " lid(col,h,vec2(481.7,371.8),vec2(20.5,21.5),vec3(.94,.865,.73));",
     " gl_FragColor=vec4(col,1.);",
@@ -91,7 +94,7 @@
     return o;
   }
 
-  var U = {}, img = null, ready = false, dead = false, raf = 0, onScreen = false, st;
+  var U = {}, img = null, matte = null, plate = null, pending = 3, ready = false, dead = false, raf = 0, onScreen = false, st;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)");
   var D = Math.PI / 180;
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -101,9 +104,15 @@
   /* loaded on the first visit to the porch, so no other page pays for it */
   function load() {
     if (img || dead) return;
-    img = new Image();
-    img.onload = boot;
-    img.src = "assets/treehouse-welcome-littlewomen.jpg?v=3";
+    function get(src) {
+      var i = new Image();
+      i.onload = function () { if (!--pending) boot(); };
+      i.src = src;
+      return i;
+    }
+    img = get("assets/treehouse-welcome-littlewomen.jpg?v=3");
+    matte = get("assets/porch-wing-matte.png?v=1");
+    plate = get("assets/porch-wing-plate.jpg?v=1");
   }
 
   function boot() {
@@ -121,7 +130,7 @@
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       ["uBlink", "uJaw", "uHeadA", "uWingA", "uWingW", "uWingP"]
         .forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-      [img, outlines()].forEach(function (source, unit) {
+      [img, outlines(), matte, plate].forEach(function (source, unit) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
@@ -130,7 +139,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       });
-      gl.uniform1i(gl.getUniformLocation(prog, "M"), 1);
+      ["M", "W", "P"].forEach(function (n, i) { gl.uniform1i(gl.getUniformLocation(prog, n), i + 1); });
     } catch (e) { dead = true; return; }   /* static porch stays as it is */
     porch.appendChild(cv);
     ready = true;
