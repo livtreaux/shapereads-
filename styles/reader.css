@@ -249,3 +249,55 @@ body:has(#room.reading:not([hidden])) #toast{bottom:calc(128px + env(safe-area-i
   .sidebtn::after{right:auto;left:50%;top:calc(100% + 3px);transform:translate(-50%,-3px);padding:.15rem .45rem;font-size:.72rem}
   .sidebtn:hover::after,.sidebtn:focus-visible::after{transform:translate(-50%,0)}
 }
+/* ===== Little Women welcome: porch scene (only while #room has .lw) ===== */
+#room.lw:not(.reading){gap:.6rem}
+main:has(#room.lw:not(.reading):not([hidden])){max-width:none;width:100%;padding:.6rem 0 4.5rem}
+#room.lw:not(.reading) .roomtop{padding:0 1rem}
+#room.lw:not(.reading) .greet .av{display:none}
+
+#room.lw:not(.reading) .greet{display:flex;flex-direction:column;align-items:center;gap:.9rem;min-height:0;padding:4rem 1rem 1rem;border:0;border-radius:0;background:#3d2a17;overflow:hidden}
+#room.lw:not(.reading) .gvoice{z-index:2}
+
+#room.lw:not(.reading) .gbody{position:relative;flex:none;width:100%;max-width:34rem;padding:1.3rem 1.2rem;text-align:left;background:#fbf3dc;color:#1f241c;border:1px solid #c9a86a;border-radius:14px;box-shadow:inset 0 0 0 5px #fbf3dc,inset 0 0 0 6px #e2cc98,0 10px 26px rgba(35,20,5,.35);font-family:"Inter Tight",var(--sans)}
+#room.lw:not(.reading) .gmsg{font:400 1rem/1.5 "Inter Tight",var(--sans)}
+#room.lw:not(.reading) .ghead{display:block;margin-bottom:.55em;font:700 1.4em/1.18 Fraunces,var(--serif);letter-spacing:-.01em;color:#143a2a}
+#room.lw:not(.reading) .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+#room.lw:not(.reading) .gbtns>*{display:flex;align-items:center;justify-content:flex-start;gap:.5rem;min-width:0;min-height:48px;padding:.3rem .6rem;border:1px solid #c9a86a;border-radius:10px;background:#fffaec;color:#1f241c;box-shadow:none;font:600 .92rem/1.2 "Inter Tight",var(--sans);text-align:left}
+#room.lw:not(.reading) .gbtns>:hover{border-color:#143a2a;filter:none}
+#room.lw:not(.reading) .gbtns>::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:center/cover no-repeat}
+#room.lw:not(.reading) #openBook{background:#143a2a;border-color:#143a2a;color:#fbf8f1}
+#room.lw:not(.reading) #openBook::before{border-radius:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f6e2b0' stroke='%23b5832c'%3E%3Cpath d='M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zv14'/%3E%3C/svg%3E")}
+#room.lw:not(.reading) #askQ::before{background-image:url("../assets/icon-perch.png?v=2")}
+#room.lw:not(.reading) #nestBtn::before{background-image:url("../assets/icon-nest.png?v=2")}
+#room.lw:not(.reading) #chatFledge::before{background-image:url("../assets/icon-chat.png?v=2")}
+#room.lw:not(.reading) #nestBtn svg{display:none}
+@media(max-width:339px){#room.lw:not(.reading) .gbtns{grid-template-columns:1fr}}
+
+/* narrow or short screens: a window onto Fledge (cropped clear of the painted bubble), card below */
+#room.lw:not(.reading) .greet::before{content:"";flex:none;width:min(100%,300px);aspect-ratio:1;border-radius:14px;background:url("../assets/treehouse-welcome-littlewomen.jpg") 23.6% 63.8%/413.5% auto no-repeat}
+
+/* wide screens: full-bleed scene, with the card locked over the bubble painted into the art */
+@media(min-width:900px) and (min-height:500px){
+  #room.lw:not(.reading) .greet{display:block;flex:none;padding:0;height:min(56.25vw,max(460px,calc(100dvh - 250px)));container-type:size;background:#3d2a17 url("../assets/treehouse-welcome-littlewomen.jpg") center/cover no-repeat}
+  #room.lw:not(.reading) .greet::before{display:none}
+  #room.lw:not(.reading) .gbody{
+    --w:max(100cqw,177.78cqh);                 /* rendered width of the cover image */
+    --h:calc(var(--w) * .5625);
+    --top:max(0px,calc(50cqh - var(--h) * .378));
+    position:absolute;left:calc(50cqw - var(--w) * .056);top:var(--top);width:calc(var(--w) * .344);max-width:none;
+    min-height:calc(50cqh + var(--h) * .018 - var(--top));
+    display:flex;flex-direction:column;justify-content:center;
+    padding:calc(var(--w) * .012) calc(var(--w) * .02);border-radius:calc(var(--w) * .01)}
+  #room.lw:not(.reading) .gbody::after{content:"";position:absolute;right:100%;top:calc(50cqh - var(--h) * .103 - var(--top));width:calc(var(--w) * .025);height:calc(var(--w) * .033);background:#fbf3dc;clip-path:polygon(100% 0,0 75%,100% 100%)}
+  #room.lw:not(.reading) .gmsg{font-size:clamp(.85rem,1.1cqw,1.15rem);line-height:1.45}
+  #room.lw:not(.reading) .gbtns{margin-top:clamp(.5rem,1cqw,1rem)}
+  #room.lw:not(.reading) .gbtns>*{min-height:44px;font-size:clamp(.82rem,1cqw,1rem)}
+}
+
+/* entrance, then Fledge's speech bubble lifts twice as a greeting */
+@media(prefers-reduced-motion:no-preference){
+  #room.lw:not(.reading) .greet{animation:lwEnter .8s cubic-bezier(.22,.7,.25,1) both}
+  #room.lw:not(.reading) .gbody{animation:lwHello 1.6s ease-in-out .9s 2}
+}
+@keyframes lwEnter{from{opacity:0;transform:translateY(14px) scale(1.025)}to{opacity:1;transform:none}}
+@keyframes lwHello{0%,100%{translate:0 0}45%{translate:0 -3px}}
