@@ -283,16 +283,20 @@ body:has(#room.lw:not(.reading):not([hidden])) #foot button{min-height:28px}
 @media(max-width:339px){#room.lw:not(.reading) .gbtns{grid-template-columns:1fr}}
 
 /* narrow or short screens: a window onto Fledge (cropped clear of the painted bubble), card below */
-#room.lw:not(.reading) .greet::before{content:"";flex:1 1 0;min-height:0;max-height:300px;max-width:100%;aspect-ratio:1;border-radius:14px;background:url("../assets/treehouse-welcome-littlewomen.jpg?v=3") 23.6% 63.8%/413.5% auto no-repeat}
+.lwporch{display:none}
+#room.lw:not(.reading) .lwporch{display:block;position:relative;overflow:hidden;flex:1 1 0;min-height:0;max-height:min(300px,calc(100vw - 2rem));max-width:100%;aspect-ratio:1;border-radius:14px;background:url("../assets/treehouse-welcome-littlewomen.jpg?v=3") 23.6% 63.8%/413.5% auto no-repeat}
+/* animated patch (porch-fledge.js), locked to the same crop as the picture behind it */
+#room.lw:not(.reading) .pfl{position:absolute;display:block;pointer-events:none;left:13.69%;top:0;width:103.07%;height:87.69%}
 
 /* wide screens: full-bleed scene, with the card locked over the bubble painted into the art */
 @media(min-width:900px) and (min-height:500px){
   #room.lw:not(.reading) .greet{display:block;padding:0;container-type:size}
-  #room.lw:not(.reading) .greet::before,#room.lw:not(.reading) .gbody{
+  #room.lw:not(.reading) .lwporch,#room.lw:not(.reading) .gbody{
     --w:max(100cqw,177.78cqh);                 /* rendered width of the image */
     --h:calc(var(--w) * .5625);
     --oy:clamp(100cqh - var(--h),24px - var(--h) * .138,0px);} /* crop so the card keeps 24px of headroom */
-  #room.lw:not(.reading) .greet::before{position:absolute;inset:0;width:auto;max-height:none;aspect-ratio:auto;border-radius:0;background:url("../assets/treehouse-welcome-littlewomen.jpg?v=3") 50% var(--oy)/var(--w) auto no-repeat}
+  #room.lw:not(.reading) .lwporch{position:absolute;inset:0;width:auto;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;background:url("../assets/treehouse-welcome-littlewomen.jpg?v=3") 50% var(--oy)/var(--w) auto no-repeat}
+  #room.lw:not(.reading) .pfl{left:calc(50cqw - var(--w) * .28795);top:calc(var(--oy) + var(--h) * .36376);width:calc(var(--w) * .24926);height:calc(var(--h) * .37698)}
   #room.lw:not(.reading) .gbody{
     position:absolute;left:calc(50cqw - var(--w) * .056);top:calc(var(--oy) + var(--h) * .138);width:calc(var(--w) * .344);max-width:none;
     min-height:calc(var(--h) * .375);
