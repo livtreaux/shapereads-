@@ -360,8 +360,8 @@ body:has(#perchView:not([hidden])) #foot button{min-height:28px}
   --cloud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 700' preserveAspectRatio='none'%3E%3Cpath d='M110 20A51 51 0 0 1 190 20A46 46 0 0 1 261 20A60 60 0 0 1 354 32A42 42 0 0 1 396 84A57 57 0 0 1 400 173A52 52 0 0 1 400 255A43 43 0 0 1 400 322A57 57 0 0 1 400 411A42 42 0 0 1 400 477A54 54 0 0 1 400 562A43 43 0 0 1 391 628A43 43 0 0 1 341 674A54 54 0 0 1 257 680A66 66 0 0 1 153 680A45 45 0 0 1 83 676A47 47 0 0 1 28 628A60 60 0 0 1 20 535A70 70 0 0 1 20 426A59 59 0 0 1 20 334A53 53 0 0 1 20 251A71 71 0 0 1 20 140A42 42 0 0 1 27 74A64 64 0 0 1 110 20Z'/%3E%3C/svg%3E")}
 #perchView:not([hidden]) .pbub[hidden]{display:none}
 #perchView:not([hidden]) .pbub::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 48% 44% at 50% 46%,rgba(255,249,232,.3),rgba(255,249,232,0) 100%),rgba(248,244,233,.72);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  background:radial-gradient(ellipse 48% 44% at 50% 46%,rgba(255,249,232,.12),rgba(255,249,232,0) 100%),rgba(248,244,233,.5);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   -webkit-mask:var(--cloud) center/100% 100% no-repeat;mask:var(--cloud) center/100% 100% no-repeat}
 #perchView:not([hidden]) .pbub::after,
 #perchView:not([hidden]) .puff::before,
@@ -371,8 +371,11 @@ body:has(#perchView:not([hidden])) #foot button{min-height:28px}
 #perchView .qq{font:italic clamp(1.2rem,2vw,1.5rem)/1.35 var(--serif);margin:.2rem 0 .7rem}
 #perchView:not([hidden]) .ink{box-sizing:border-box;height:clamp(128px,calc(100dvh - 540px),340px);min-height:96px;
   padding:0 .85rem;line-height:32px;color:#2f2212;caret-color:#2f2212;border-color:rgba(112,82,38,.45);
-  background:repeating-linear-gradient(transparent 0 31px,rgba(112,82,38,.26) 31px 32px) content-box local,rgba(255,250,235,.16)}
+  background:repeating-linear-gradient(transparent 0 31px,rgba(112,82,38,.26) 31px 32px) content-box local,rgba(255,250,235,.06)}
 #perchView:not([hidden]) .ink::placeholder{color:#574329;opacity:1}
+/* cream halo keeps text legible over foliage showing through the cloud */
+#perchView:not([hidden]) :is(.qhead h3,.qq,label,.ink){text-shadow:0 0 3px rgba(255,249,232,.95),0 0 9px rgba(255,249,232,.8)}
+#perchView:not([hidden]) .ink::placeholder{text-shadow:0 0 3px rgba(255,249,232,.95),0 0 9px rgba(255,249,232,.8)}
 .pbub .gbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 .pbub .btn:not(.primary){background:#fffaec;color:#3b2a14;border-color:#c9a86a}
 .pbub .btn.primary{background:#143a2a;color:#fbf8f1;border-color:#143a2a}
