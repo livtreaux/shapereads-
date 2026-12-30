@@ -334,3 +334,69 @@ body:has(#room.lw:not(.reading):not([hidden])) #foot button{min-height:28px}
 }
 @keyframes lwEnter{from{opacity:0;transform:translateY(14px) scale(1.025)}to{opacity:1;transform:none}}
 @keyframes lwHello{0%,100%{translate:0 0}45%{translate:0 -3px}}
+
+/* ===== Universal Perch: railing backdrop, cloud bubble, floating controls ===== */
+#perchView:not([hidden]){--gold:#d6ac5c;--wood:rgba(38,26,14,.88);--cream:#f6e9c8;--em:clamp(56px,5.3vw,76px);
+  flex:1;min-height:0;display:grid;position:relative;isolation:isolate;overflow:hidden auto;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:.5rem;padding:.75rem;
+  /* gradient underneath stands in until the picture loads */
+  background:url("../assets/perch-backdrop.jpg?v=1") 50% 100%/cover no-repeat,linear-gradient(#a9d3ea,#f4e6c4 62%,#7f9c62 78%,#6b4a2a)}
+body:has(#perchView:not([hidden])){overflow:hidden}
+body:has(#perchView:not([hidden])) #app:not([hidden]){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body:has(#perchView:not([hidden])) .top{flex:none}
+body:has(#perchView:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;margin:0;gap:0;padding:0 0 calc(32px + env(safe-area-inset-bottom,0px))}
+body:has(#perchView:not([hidden])) #foot{box-sizing:border-box;height:calc(32px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;padding:0 1rem env(safe-area-inset-bottom,0px);font-size:.8rem}
+body:has(#perchView:not([hidden])) #foot button{min-height:28px}
+
+/* floating controls: library button and emblems share one row on phones */
+.pnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.pback{min-height:44px;padding:.3rem 1rem;border-radius:999px;border:1px solid #c9a86a;background:#fbf3dc;color:#143a2a;font:600 .9rem var(--sans);cursor:pointer;box-shadow:0 3px 10px rgba(35,20,5,.4)}
+.prail{display:flex;gap:.4rem}
+
+/* cloud bubble */
+.pbub{position:relative;align-self:start;justify-self:center;width:calc(100% - 1.5rem);max-width:600px;margin:26px 0 30px;
+  padding:1.1rem 1.25rem 1.25rem;border-radius:40px;background:#fffaec;color:#3b2a14;filter:drop-shadow(0 12px 18px rgba(30,45,35,.32))}
+.pbub[hidden]{display:none}
+.pbub::before,.pbub::after,.puff::before,.puff::after{content:"";position:absolute;border-radius:50%;background:#fffaec;z-index:-1}
+.pbub::before{width:130px;height:78px;left:14%;top:-26px}
+.pbub::after{width:180px;height:92px;right:13%;top:-34px}
+.puff::before{width:66px;height:110px;left:-18px;top:30%}
+.puff::after{width:74px;height:124px;right:-20px;top:42%}
+.pbub .qhead h3{font-size:1.1rem}
+.pbub label{display:block;font:600 .88rem var(--sans);margin-bottom:.25rem}
+#perchView .qq{font:italic clamp(1.2rem,2vw,1.5rem)/1.35 var(--serif);margin:.2rem 0 .7rem}
+#perchView .ink{height:clamp(96px,18vh,192px);min-height:96px;color:#3b2a14}
+.pbub .gbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.pbub .btn:not(.primary){background:#fffaec;color:#3b2a14;border-color:#c9a86a}
+.pbub .btn.primary{background:#143a2a;color:#fbf8f1;border-color:#143a2a}
+
+/* confirmation, centred inside the bubble */
+.pdone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;margin:0;padding:.75rem 1.4rem;border-radius:999px;
+  background:#143a2a;color:#fbf8f1;border:1px solid #d6ac5c;font:600 1rem var(--sans);text-align:center;opacity:0;pointer-events:none}
+.pdone.on{opacity:1}
+
+@media(min-width:821px){
+  #perchView:not([hidden]){grid-template-rows:1fr;padding:1rem}
+  .pnav{display:contents}
+  .pback{position:absolute;top:1rem;left:1rem;z-index:2}
+  .prail{position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);flex-direction:column;gap:1.7rem;z-index:2}
+  .prail .sidebtn::after{right:auto;left:50%;top:calc(100% + 3px);transform:translate(-50%,-3px)}
+  .prail .sidebtn:hover::after,.prail .sidebtn:focus-visible::after{transform:translate(-50%,0)}
+  .pbub{width:calc(100% - 2 * (var(--em) + 110px));margin-top:clamp(36px,6vh,72px)}
+}
+/* phones and short windows: drop the header strip so the question and buttons fit */
+@media(max-width:599px),(max-height:599px){
+  body:has(#perchView:not([hidden])) .infobar{display:none}
+  body:has(#perchView:not([hidden])) .top{padding:.3rem .6rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));gap:.3rem}
+  body:has(#perchView:not([hidden])) #foot{padding-left:.6rem;padding-right:.6rem;font-size:.68rem;gap:.4rem}
+  body:has(#perchView:not([hidden])) #foot>span{white-space:nowrap}
+  body:has(#perchView:not([hidden])) #foot>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  body:has(#perchView:not([hidden])) #foot>span:last-child{flex:none}
+  .pbub{margin-top:30px;padding:.9rem 1rem 1rem;border-radius:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pbub{animation:pbubPop .55s cubic-bezier(.2,.9,.3,1.25) both}
+  .pdone.on{animation:pdone 1.4s ease both}
+}
+@keyframes pbubPop{from{opacity:0;transform:translateY(18px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes pdone{0%{opacity:0}12%,65%{opacity:1}100%{opacity:0}}
