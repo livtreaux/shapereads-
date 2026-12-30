@@ -276,6 +276,7 @@ body:has(#room.lw:not(.reading):not([hidden])) #foot button{min-height:28px}
 #room.lw:not(.reading) .gbtns>::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:center/cover no-repeat}
 #room.lw:not(.reading) #openBook{background:#143a2a;border-color:#143a2a;color:#fbf8f1}
 #room.lw:not(.reading) #openBook::before{border-radius:0;background-image:url("../assets/icon-openbook.png?v=1")}
+#room.lw:not(.reading) #askQ::before{background-image:url("../assets/icon-perch.png?v=3")}
 #room.lw:not(.reading) #nestBtn::before{background-image:url("../assets/icon-nest.png?v=2")}
 #room.lw:not(.reading) #chatFledge::before{background-image:url("../assets/icon-chat.png?v=2")}
 #room.lw:not(.reading) #nestBtn svg{display:none}
