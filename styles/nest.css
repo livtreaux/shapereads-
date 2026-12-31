@@ -8,7 +8,10 @@ body:has(#nestView:not([hidden])) #foot button{min-height:28px}
 body:has(#nestView:not([hidden])) #toast{display:none}
 .desk{--w:max(100cqw,177.78cqh);position:absolute;bottom:0;left:calc(50cqw - var(--w)/2);width:var(--w);height:calc(var(--w)*.5625);background:url("../assets/nest-desk-closed.jpg?v=1") center/100% 100%}
 .desk::before{content:"";position:absolute;inset:0;background:url("../assets/nest-desk.jpg?v=1") center/100% 100%;opacity:0;transition:opacity .6s;pointer-events:none}
-#nestView.open .desk::before{opacity:1}
+#nestView:is(.open,.catching) .desk::before{opacity:1}
+/* front rim of the open chest, layered over the flying scroll so it drops inside */
+.desk::after{content:"";position:absolute;inset:0;z-index:7;background:url("../assets/nest-desk.jpg?v=1") center/100% 100%;clip-path:polygon(66.2% 63.8%,69.3% 64.2%,72.7% 65.9%,76.6% 66.8%,80.4% 67.9%,83.7% 68.3%,87.4% 66.8%,91.4% 64%,91.4% 90%,66.2% 90%);opacity:0;transition:opacity .6s;pointer-events:none}
+#nestView.catching .desk::after{opacity:1}
 .hot{position:absolute;min-width:44px;min-height:44px;border:2px solid transparent;border-radius:16px;background:none;cursor:pointer;padding:0}
 .hot:hover,.hot:focus-visible{border-color:#ffe3a0;box-shadow:0 0 22px 4px rgba(255,205,100,.75);outline:0}
 .hot span{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50%;white-space:nowrap;padding:.2rem .6rem;border-radius:6px;background:#2b1c0d;color:#fbf3dc;font:600 .8rem var(--sans);opacity:0;pointer-events:none}
