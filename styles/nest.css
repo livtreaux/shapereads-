@@ -22,7 +22,7 @@ body:has(#nestView:not([hidden])) #toast{display:none}
 #hChest span{opacity:1}
 #nestView.open #hKey{box-shadow:0 0 18px 5px #ffd36b}
 #nestView .pback{position:absolute;top:1rem;left:1rem;z-index:5}
-#nestView .prail{position:absolute;right:1.25rem;top:.75rem;bottom:.75rem;translate:none;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(.25rem,3cqh,1.5rem);z-index:5}
+#nestView .prail{position:absolute;top:16px;bottom:16px;right:16px;translate:none;transform:none;margin:0;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:clamp(8px,2cqh,16px);z-index:20}
 .paper{position:absolute;z-index:4;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;width:min(31rem,calc(100% - 2rem));max-height:calc(100% - 5.5rem);overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:1.6rem 1.5rem;color:#2c1d0c;background:radial-gradient(ellipse at center,#f6e7bd 55%,#e2c588);border-block:12px ridge #b98f52;border-radius:8px;box-shadow:0 14px 34px rgba(30,15,0,.5);font-family:var(--serif)}
 .paper[hidden]{display:none}
 .paper h3{margin:0;font:700 1.35rem Fraunces,var(--serif)}
