@@ -21,10 +21,13 @@ var SFX={
  rustle:function(c,t){noise(c,t,.3,"bandpass",1300,2700,.9,.3,.025,true);noise(c,t+.11,.18,"bandpass",2600,1500,1.2,.18,.015,true)},
  roll:function(c,t){noise(c,t,.65,"bandpass",800,2100,1.1,.22,.22,false);noise(c,t+.05,.55,"bandpass",1500,2600,1.5,.08,.15,true)},
  stamp:function(c,t){tone(c,t,.13,"sine",190,80,.22);noise(c,t,.05,"lowpass",900,500,.7,.16,.003,false)},
- unlock:function(c,t){noise(c,t,.03,"bandpass",3400,3000,3,.35,.002,false);tone(c,t,.09,"triangle",2350,2100,.07);
-  noise(c,t+.08,.32,"bandpass",420,760,7,.3,.07,true);tone(c,t+.08,.34,"triangle",196,262,.08)},
- lock:function(c,t){noise(c,t,.035,"bandpass",2000,1500,3,.4,.002,false);tone(c,t,.1,"triangle",1250,880,.09);
-  tone(c,t+.05,.19,"sine",220,90,.28);noise(c,t+.05,.08,"lowpass",850,400,.8,.25,.003,false)}};
+ unlock:function(c,t){ /* two brass tumbler clicks, then a dry wooden release */
+  noise(c,t,.035,"bandpass",2600,2600,6,.6,.002,false);tone(c,t,.035,"sine",2650,2650,.09);
+  noise(c,t+.04,.04,"bandpass",3200,3200,6,.55,.002,false);tone(c,t+.04,.045,"sine",3350,3350,.08);
+  noise(c,t+.1,.06,"bandpass",580,520,2,.28,.002,false)},
+ lock:function(c,t){ /* brass latch snap, then a short wooden thock */
+  noise(c,t,.03,"bandpass",2200,1700,4,.7,.002,false);tone(c,t,.025,"triangle",1900,1900,.08);
+  tone(c,t+.035,.07,"sine",160,75,.32);noise(c,t+.035,.04,"bandpass",420,340,1.8,.3,.002,false)}};
 function play(name,delay){try{var c=audio();if(c)SFX[name](c,c.currentTime+.01+(delay||0))}catch(e){}}
 function tidy(){run++;V.classList.remove("catching");if(roll)roll.remove();if(wipe)wipe.cancel();roll=wipe=null}
 function tip(t){g("chestTip").textContent=t;g("hChest").setAttribute("aria-label",t)}
